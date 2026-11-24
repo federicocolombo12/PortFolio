@@ -1,6 +1,6 @@
 ---
 title: 'Graphics Lab: Custom C++ / OpenGL Engine'
-description: 'A modular C++17 / OpenGL 3.3–4.6 rendering framework built from first principles to study GPU hardware dispatch, Deferred Shading, Cook-Torrance PBR, and Silhouette POM.'
+description: 'C++17 / OpenGL 3.3–4.6 rendering framework implementing Deferred Shading, Cook-Torrance PBR, and Silhouette POM.'
 pubDate: '2026-08-28'
 heroImage: '../../assets/graphics-lab/hero.jpeg'
 category: 'Tech Art'
@@ -111,7 +111,7 @@ float metallic  = albedoMetal.a;
 
 ---
 
-### Real OpenGL / C++ Bugs Caught (`PROJECT_MEMORY.md`)
+### Real OpenGL / C++ Bugs Caught
 
 1. **OpenGL Texture Unit Leakage (Rainbow Sub-Meshes):** Untextured sub-meshes inside multi-material models left `GL_TEXTURE0` bound to the previous frame's G-Buffer World Position attachment, sampling 3D coordinates as RGB albedo. **Fix:** explicitly unbound active samplers after each draw call in `Model.cpp` and added a `hasTexture` uniform fallback.
 2. **Missing Normals Turning Meshes `NaN` Black:** Sub-meshes exported without normal attributes evaluated to `vec3(0.0)`, where `normalize(vec3(0.0))` returned `NaN` across the G-Buffer. **Fix:** enforced `aiProcess_Triangulate | aiProcess_GenSmoothNormals | aiProcess_FlipUVs | aiProcess_CalcTangentSpace` on Assimp import.
@@ -120,7 +120,7 @@ float metallic  = albedoMetal.a;
 
 ---
 
-### Next Milestones (`ROADMAP_GRAPHICS_LAB.md`)
+### Next Milestones
 
 - Image-Based Lighting (HDRI irradiance + pre-filtered specular cubemap + Split-Sum BRDF LUT).
 - Cascaded Shadow Maps (CSM) and view-space SSAO with bilateral blur.

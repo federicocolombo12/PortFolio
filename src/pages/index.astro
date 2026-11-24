@@ -85,17 +85,16 @@ const firstSlide = showreelSlides[0];
 			<!-- 1. COMPACT ASYMMETRIC HERO -->
 			<section class="hero-band" id="heroBand">
 				<canvas id="heroSdfCanvas" class="hero-sdf-canvas" aria-hidden="true"></canvas>
-				<p class="hero-eyebrow">GRAPHICS ENGINEERING · TECHNICAL ART · STANDALONE XR</p>
 
 				<div class="hero-split">
 					<h1 class="hero-headline">
-						Rendering, <em>Shaders</em><br />
-						&amp; Tech Art Systems.
+						Graphics &amp; Technical Art<br />
+						for Real-Time Systems.
 					</h1>
 
 					<div class="hero-bio-col">
 						<p class="hero-lead">
-							Low-level C++/OpenGL renderers, WebGPU compute shaders, procedural DCC pipelines, and standalone Quest 3 XR optimization. M.Sc. Cinema &amp; Media Engineering, Politecnico di Torino.
+							I build shaders, small renderers, and artist tools—mostly in C++, HLSL, and WebGPU. Currently finishing my M.Sc. in Cinema &amp; Media Engineering at Politecnico di Torino and working on standalone Quest 3 XR.
 						</p>
 						<div class="hero-inline-links">
 							<a href="#projects" class="hero-link-accent">Explore Selected Work</a>
@@ -133,7 +132,7 @@ const firstSlide = showreelSlides[0];
 					<div class="featured-info-col">
 						<div>
 							<div class="featured-kicker-row">
-								<span class="featured-kicker" id="reelKicker">01 / FEATURED THESIS R&amp;D · 2026</span>
+								<span class="featured-kicker" id="reelKicker">Featured · Thesis R&amp;D</span>
 								<div class="reel-stepper" aria-label="Switch featured showcase">
 									<button type="button" id="reelPrevBtn" aria-label="Previous showcase">&lsaquo;</button>
 									<span id="reelCounter">01/{String(showreelSlides.length).padStart(2, '0')}</span>
@@ -182,7 +181,6 @@ const firstSlide = showreelSlides[0];
 						const imgSrc = post.data.heroImage ? post.data.heroImage.src : '';
 						const isInitiallyVisible = idx < 6;
 						const badgeText = getProjectBadge(post);
-						const indexNum = String(idx + 1).padStart(2, '0');
 						const stackLine = (post.data.tags || []).slice(0, 3).join(' · ') || badgeText;
 						const previewVideo = (projectMediaMap[post.id] || []).find((m) => m.type === 'video')?.url || '';
 
@@ -215,7 +213,6 @@ const firstSlide = showreelSlides[0];
 											loading={isInitiallyVisible ? 'eager' : 'lazy'}
 										/>
 									)}
-									<span class="card-idx">{indexNum}</span>
 									{post.data.githubLink && (
 										<a
 											href={post.data.githubLink}
@@ -265,7 +262,7 @@ const firstSlide = showreelSlides[0];
 			<!-- 4. EXPERIENCE & EDUCATION -->
 			<section class="experience-band" id="experience">
 				<div class="band-top-bar">
-					<span class="band-mono-label">03 // BACKGROUND</span>
+					<h2 class="work-section-title" id="bgSectionTitle">Experience</h2>
 					<div class="tab-switch-inline" role="tablist">
 						<button type="button" class="tab-btn active" id="tabExpBtn">Experience (4)</button>
 						<button type="button" class="tab-btn" id="tabEduBtn">Education (2)</button>
@@ -281,11 +278,9 @@ const firstSlide = showreelSlides[0];
 						</div>
 						<div class="tl-right">
 							<h3 class="tl-role">Technical Artist &amp; Producer (XR Master Thesis R&amp;D)</h3>
-							<ul class="tl-bullets">
-								<li>Architected <em>PulseEngine</em>: a real-time bio-adaptive volumetric raymarching framework in HLSL for Meta Quest 3 driven by Bluetooth physiological sensors.</li>
-								<li>Engineered Dynamic Bounding Volumes, adaptive ray-marching step sizes, and zero-allocation C# marshaling to sustain 90 FPS at 2.91ms GPU time.</li>
-							</ul>
-							<span class="tl-stack">Unity 6 · HLSL Compute · OpenXR · 90 FPS · 0B GC</span>
+							<p class="tl-desc">
+								Building <em>PulseEngine</em> for my master's thesis: a real-time volumetric raymarcher in HLSL that reacts to live Bluetooth physiological sensors on Meta Quest 3, tuned to hold 90 FPS on mobile silicon.
+							</p>
 						</div>
 					</div>
 
@@ -297,11 +292,9 @@ const firstSlide = showreelSlides[0];
 						</div>
 						<div class="tl-right">
 							<h3 class="tl-role">Technical Artist, Gameplay Programmer &amp; Project Manager</h3>
-							<ul class="tl-bullets">
-								<li>Built custom HLSL shaders (procedural water vertex displacement, dynamic cutaway systems), Blender 3D asset pipelines, and core C# gameplay for <em>Spicy Mercante</em> and <em>Line Operator</em>.</li>
-								<li>Modeled 3D assets across full pipelines, executed 3D-to-2D C# architecture refactors, and coordinated 6–7 student developers with Git LFS workflows.</li>
-							</ul>
-							<span class="tl-stack">Unity C# · HLSL Shaders · Blender · Git LFS</span>
+							<p class="tl-desc">
+								Shipped student games (<em>Spicy Mercante</em>, <em>Line Operator</em>) with a small team—writing custom HLSL shaders, setting up Blender-to-Unity pipelines, and helping coordinate 6–7 developers.
+							</p>
 						</div>
 					</div>
 
@@ -313,10 +306,9 @@ const firstSlide = showreelSlides[0];
 						</div>
 						<div class="tl-right">
 							<h3 class="tl-role">Teaching Assistant (GUI &amp; Interaction)</h3>
-							<ul class="tl-bullets">
-								<li>Mentored 60+ engineering students during weekly lab sessions in UI/UX architecture, performance optimization, and structured debugging workflows.</li>
-							</ul>
-							<span class="tl-stack">GUI Architecture · UI/UX · 60+ Students Mentored</span>
+							<p class="tl-desc">
+								Ran weekly lab sessions for 60+ engineering students, helping them debug UI architecture, state management, and performance issues.
+							</p>
 						</div>
 					</div>
 
@@ -327,11 +319,10 @@ const firstSlide = showreelSlides[0];
 							<div class="tl-logo-mark tl-logo-screen"><img src={`${baseUrl}/logos/rkh.png`} alt="RKH SRL" /></div>
 						</div>
 						<div class="tl-right">
-							<h3 class="tl-role">Video Artist &amp; Color/Post-Production</h3>
-							<ul class="tl-bullets">
-								<li>Operated cinema cameras (RED, Blackmagic 4K/6K, Panasonic S1) and managed DaVinci Resolve grading &amp; editing pipelines across commercial productions.</li>
-							</ul>
-							<span class="tl-stack">RED / Blackmagic 6K · DaVinci Resolve · ACES / Rec.709</span>
+							<h3 class="tl-role">Video Artist &amp; Color / Post-Production</h3>
+							<p class="tl-desc">
+								Worked on commercial shoots with RED and Blackmagic cinema cameras and handled editing and ACES color grading in DaVinci Resolve.
+							</p>
 						</div>
 					</div>
 				</div>
@@ -345,10 +336,9 @@ const firstSlide = showreelSlides[0];
 						</div>
 						<div class="tl-right">
 							<h3 class="tl-role">M.Sc. in Cinema &amp; Media Engineering</h3>
-							<ul class="tl-bullets">
-								<li>Focus: Real-Time Computer Graphics, Shader Programming (HLSL/GLSL/WGSL), Computer Vision, Digital Signal Processing, Engine Architecture.</li>
-								<li>Thesis: <em>PulseEngine — Real-Time Bio-Adaptive Signal Routing and Volumetric SDF Raymarching in Standalone XR</em>.</li>
-							</ul>
+							<p class="tl-desc">
+								Focused on real-time computer graphics, shader programming (HLSL/GLSL/WGSL), computer vision, and engine architecture. Thesis: <em>PulseEngine — Real-Time Bio-Adaptive Signal Routing and Volumetric SDF Raymarching in Standalone XR</em>.
+							</p>
 						</div>
 					</div>
 
@@ -360,80 +350,42 @@ const firstSlide = showreelSlides[0];
 						</div>
 						<div class="tl-right">
 							<h3 class="tl-role">B.Sc. in Cinema &amp; Media Engineering</h3>
-							<ul class="tl-bullets">
-								<li>Engineering Core: Linear Algebra, Multivariate Calculus, Physics, Object-Oriented Programming (C/C++), Algorithms &amp; Data Structures.</li>
-							</ul>
+							<p class="tl-desc">
+								Engineering fundamentals: linear algebra, multivariate calculus, physics, C/C++ object-oriented programming, and algorithms &amp; data structures.
+							</p>
 						</div>
 					</div>
 				</div>
 			</section>
 
-			<!-- 5. ABOUT & CAPABILITIES -->
+			<!-- 5. ABOUT -->
 			<section class="about-band" id="about">
-				<div class="band-top-bar">
-					<span class="band-mono-label">04 // CAPABILITIES &amp; PROFILE</span>
-				</div>
-
 				<div class="about-split">
 					<div class="portrait-box">
 						<img src={`${baseUrl}/profile.jpeg`} alt="Federico Colombo" />
 					</div>
 					<div class="bio-copy">
-						<h2 class="work-section-title">Engineering between shader math and art direction.</h2>
+						<h2 class="work-section-title">About</h2>
 						<p>
-							My work sits where low-level graphics programming meets production artist workflows: writing multi-pass compute graphs and Deferred C++ renderers, optimizing volumetric raymarchers for mobile Quest 3 silicon, and shipping procedural Python add-ons that keep 3D teams fast.
+							I started on film sets and in color grading suites, working with cinema cameras and DaVinci Resolve. Moving from offline post-production into real-time 3D got me hooked on what happens under the hood—first writing Blender Python tools to speed up asset work, then diving into C++, OpenGL, and compute shaders.
 						</p>
 						<p>
-							Alongside university research, I shipped multiple student games at Level Up Lab, taught GUI engineering labs as a Teaching Assistant, and handled on-set cinematography and post-production at RKH SRL.
+							Right now I spend most of my time between low-level rendering experiments and standalone XR, trying to make heavy visual effects run comfortably within tight mobile frame budgets.
 						</p>
-					</div>
-				</div>
-
-				<div class="skills-cols" aria-label="Technical stack matrix">
-					<div class="skill-col">
-						<h3 class="skill-col-title">Graphics APIs &amp; Shading</h3>
-						<ul>
-							<li>C++17 / 20 &amp; OpenGL 3.3 / 4.6</li>
-							<li>HLSL / GLSL / WGSL Compute</li>
-							<li>WebGPU (JFA SDF, Radiance, Bloom)</li>
-							<li>Deferred MRT &amp; Cook-Torrance PBR</li>
-							<li>Volumetric SDF Raymarching</li>
-						</ul>
-					</div>
-					<div class="skill-col">
-						<h3 class="skill-col-title">Engines &amp; DCC</h3>
-						<ul>
-							<li>Unity 6 (URP, C#, Job System)</li>
-							<li>Unreal Engine 5 (PCG, Niagara, MetaHuman)</li>
-							<li>Blender 5.3 &amp; Python API (`bpy`)</li>
-							<li>Geometry Nodes &amp; OpenUSD</li>
-							<li>DaVinci Resolve &amp; RealityCapture</li>
-						</ul>
-					</div>
-					<div class="skill-col">
-						<h3 class="skill-col-title">Profiling &amp; Tooling</h3>
-						<ul>
-							<li>RenderDoc Frame Capture Analysis</li>
-							<li>NVIDIA Nsight &amp; Snapdragon Profiler</li>
-							<li>Python 3 Pipeline Automation</li>
-							<li>Zero-Allocation C# / GC Hygiene</li>
-							<li>Git &amp; Git LFS Team Workflows</li>
-						</ul>
+						<p class="about-tools-line">
+							<strong>Daily tools:</strong> C++17, HLSL / GLSL / WGSL, Unity 6, Unreal Engine 5, Blender (bpy), RenderDoc, DaVinci Resolve.
+						</p>
 					</div>
 				</div>
 			</section>
 
 			<!-- 6. CONTACT & CV FOOTER -->
 			<section class="contact-band" id="contact">
-				<div class="band-top-bar">
-					<span class="band-mono-label">05 // CONTACT &amp; DOCUMENTS</span>
-				</div>
-
 				<div class="contact-grid">
 					<div>
-						<h2 class="work-section-title">Open to full-time Graphics Engineering &amp; Technical Art roles.</h2>
+						<h2 class="work-section-title">Get in touch</h2>
 						<p class="contact-note">
-							Turin, Italy · EU Citizen (immediate right to work across Europe) · Open to relocation or remote collaborations.
+							Based in Turin, Italy (EU citizen, open to relocation or remote work). If you want to talk rendering, tools, or roles, email is best.
 						</p>
 						<div class="contact-links">
 							<a href="mailto:colombofederico28@gmail.com">colombofederico28@gmail.com</a>
@@ -574,7 +526,7 @@ const firstSlide = showreelSlides[0];
 				const numStr = String(activeReelIdx + 1).padStart(2, '0');
 				const totalStr = String(showreelSlides.length).padStart(2, '0');
 
-				if (reelKicker) reelKicker.textContent = `${numStr} / FEATURED ${slide.tag} · 2026`;
+				if (reelKicker) reelKicker.textContent = `Featured · ${slide.tag}`;
 				if (reelCounter) reelCounter.textContent = `${numStr}/${totalStr}`;
 				if (reelTitle) reelTitle.textContent = slide.title;
 				if (reelSub) reelSub.textContent = slide.sub;
@@ -681,12 +633,14 @@ const firstSlide = showreelSlides[0];
 			const tabEduBtn = document.getElementById('tabEduBtn');
 			const expList = document.getElementById('expList');
 			const eduList = document.getElementById('eduList');
+			const bgSectionTitle = document.getElementById('bgSectionTitle');
 
 			tabExpBtn?.addEventListener('click', () => {
 				tabExpBtn.classList.add('active');
 				tabEduBtn?.classList.remove('active');
 				if (expList) expList.style.display = 'flex';
 				if (eduList) eduList.style.display = 'none';
+				if (bgSectionTitle) bgSectionTitle.textContent = 'Experience';
 			});
 
 			tabEduBtn?.addEventListener('click', () => {
@@ -694,6 +648,7 @@ const firstSlide = showreelSlides[0];
 				tabExpBtn?.classList.remove('active');
 				if (eduList) eduList.style.display = 'flex';
 				if (expList) expList.style.display = 'none';
+				if (bgSectionTitle) bgSectionTitle.textContent = 'Education';
 			});
 
 			// 4. Project Deep-Dive Modal
@@ -992,7 +947,12 @@ const firstSlide = showreelSlides[0];
 							vid.loop = true;
 							vid.playsInline = true;
 							vid.preload = 'auto';
-							thumb.insertBefore(vid, thumb.querySelector('.card-idx'));
+							const cornerGh = thumb.querySelector('.card-gh-corner');
+							if (cornerGh) {
+								thumb.insertBefore(vid, cornerGh);
+							} else {
+								thumb.appendChild(vid);
+							}
 						}
 						vid.play().then(() => {
 							cardEl.classList.add('is-video-playing');
@@ -1271,13 +1231,9 @@ const firstSlide = showreelSlides[0];
 			}
 
 			.featured-telemetry {
-				display: inline-block;
-				margin-bottom: 10px;
-				padding: 3px 9px;
-				border-radius: 2px;
-				background: var(--accent-soft);
-				border: 1px solid rgba(224, 159, 62, 0.35);
-				color: var(--accent);
+				display: block;
+				margin-bottom: 8px;
+				color: var(--muted);
 				font-family: var(--font-mono);
 				font-size: 11px;
 			}
@@ -1668,43 +1624,57 @@ const firstSlide = showreelSlides[0];
 
 			.tl-logo-mark {
 				margin-top: 8px;
-				display: flex;
+				width: 56px;
+				height: 32px;
+				padding: 5px 8px;
+				border-radius: 3px;
+				background: var(--surface);
+				border: 1px solid var(--border);
+				display: inline-flex;
 				align-items: center;
-				height: 34px;
+				justify-content: center;
+				transition: border-color 0.18s ease;
+			}
+
+			.timeline-row:hover .tl-logo-mark {
+				border-color: var(--border-strong);
 			}
 
 			.tl-logo-mark img {
-				height: 30px;
+				max-height: 20px;
+				max-width: 100%;
 				width: auto;
-				max-width: 112px;
 				object-fit: contain;
-				filter: grayscale(40%) opacity(0.8);
-				transition: filter 0.18s ease, opacity 0.18s ease;
+				filter: grayscale(100%) brightness(1.15) contrast(1.05);
+				opacity: 0.72;
+				transition: opacity 0.18s ease, filter 0.18s ease;
 			}
 
 			.timeline-row:hover .tl-logo-mark img {
-				filter: grayscale(0%) opacity(1);
+				opacity: 0.95;
 			}
 
 			.tl-logo-dark img {
-				height: 32px;
-				filter: brightness(0) invert(0.92) opacity(0.75);
+				max-height: 20px;
+				filter: brightness(0) invert(0.88);
+				opacity: 0.75;
 			}
 
 			.timeline-row:hover .tl-logo-dark img {
-				filter: brightness(0) invert(1) opacity(1);
+				filter: brightness(0) invert(0.95);
+				opacity: 0.95;
 			}
 
 			.tl-logo-screen img {
-				height: 34px;
-				filter: invert(1) contrast(1.15);
+				max-height: 22px;
+				filter: invert(1) grayscale(100%) contrast(1.2);
 				mix-blend-mode: screen;
-				opacity: 0.78;
+				opacity: 0.75;
 			}
 
 			.timeline-row:hover .tl-logo-screen img {
-				filter: invert(1) contrast(1.15);
-				opacity: 1;
+				filter: invert(1) grayscale(100%) contrast(1.25);
+				opacity: 0.95;
 			}
 
 			.tl-org {
@@ -1732,22 +1702,18 @@ const firstSlide = showreelSlides[0];
 				color: var(--ink);
 			}
 
-			.tl-bullets {
+			.tl-desc {
 				margin: 0;
-				padding-left: 18px;
 				color: var(--ink-2);
 				font-size: 14px;
-			}
-
-			.tl-bullets li + li {
-				margin-top: 4px;
+				line-height: 1.55;
+				max-width: 66ch;
 			}
 
 			.about-split {
 				display: grid;
 				grid-template-columns: 180px minmax(0, 1fr);
 				gap: 30px;
-				margin-bottom: 28px;
 				align-items: start;
 			}
 
@@ -1769,49 +1735,26 @@ const firstSlide = showreelSlides[0];
 			}
 
 			.bio-copy p {
-				margin: 0 0 10px;
+				margin: 0 0 12px;
 				max-width: 66ch;
 				color: var(--ink-2);
 			}
 
-			.skills-cols {
-				display: grid;
-				grid-template-columns: repeat(3, minmax(0, 1fr));
-				gap: 20px;
-			}
-
-			.skill-col {
-				background: var(--surface);
-				border: 1px solid var(--border);
-				border-radius: var(--radius);
-				padding: 16px 18px;
-			}
-
-			.skill-col-title {
-				margin: 0 0 10px;
-				font-family: var(--font-mono);
-				font-size: 11.5px;
-				text-transform: uppercase;
-				letter-spacing: 0.05em;
-				color: var(--accent);
-			}
-
-			.skill-col ul {
-				margin: 0;
-				padding: 0;
-				list-style: none;
+			.about-tools-line {
+				margin-top: 16px !important;
+				padding-top: 12px;
+				border-top: 1px solid var(--border);
 				font-size: 13.5px;
-				color: var(--ink-2);
+				color: var(--muted) !important;
 			}
 
-			.skill-col li {
-				padding: 5px 0;
-				border-bottom: 1px solid var(--border);
+			.about-tools-line strong {
+				color: var(--ink);
+				font-weight: 500;
 			}
 
-			.skill-col li:last-child {
-				border-bottom: none;
-				padding-bottom: 0;
+			.contact-band {
+				border-top: 1px solid var(--border);
 			}
 
 			.contact-grid {
